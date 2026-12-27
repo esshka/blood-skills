@@ -71,7 +71,7 @@ pub fn Line.total(l: Line) -> u64 { l.qty * 3 }
 ## Thinking Prompt
 
 1. What makes two of these "the same"? An ID → entity. All fields → value object.
-2. Which rule must never break? Put it in a type or a constructor. → `blood-m05-type-driven`
+2. Which rule must never break? Put it in a type or a constructor. → `blood-m05-type-driven` If it is about the order of steps, prove it. → `blood-m16-verification`
 3. What must change together? That is one aggregate, with one owner.
 4. Who else points to it? Store the ID, not the value and not a `Shared`.
 

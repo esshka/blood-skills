@@ -1,6 +1,6 @@
 ---
 name: blood-router
-description: "Use FIRST for all work in the Blood programming language (blood-lang.org): writing, reviewing, debugging or designing .blood code, package.blood or workspace.blood, the blood CLI, a Blood diagnostic, or a question about Blood. It selects the right blood-* skill. Triggers: Blood language, blood-lang, .blood file, blood check, blood test, blood build, blood pkg, needs/fails/provide, @derive, view_escapes, live_view, service_wiring."
+description: "Use FIRST for all work in the Blood programming language (blood-lang.org): writing, reviewing, debugging or designing .blood code, package.blood or workspace.blood, the blood CLI, a Blood diagnostic, or a question about Blood. It selects the right blood-* skill. Triggers: Blood language, blood-lang, .blood file, blood check, blood test, blood build, blood pkg, needs/fails/provide, @derive, verify.spec, prove an invariant, view_escapes, live_view, service_wiring."
 ---
 
 # Blood Router
@@ -23,12 +23,25 @@ If you cannot run the compiler, tell the user that the code is not compiled.
 ## Work loop
 
 ```
+design → state the invariant, then select the check (below)
 edit → blood test [-k TEXT] [FILE]      repeat; it checks what the tests reach
 done → blood check && blood lint        once; also covers code with no tests
 binary → blood build                    once
 ```
 
 Exit code `2` from `blood test` means that no test ran: no match, a wrong flag, or no project. That is not a pass.
+
+## Types, ownership, proof
+
+Blood gives an agent three checks. Use all three, in this order:
+
+| Check | Shows | Skill |
+|---|---|---|
+| types | a bad **value** cannot exist | `blood-m05-type-driven` |
+| ownership | a bad **use** of memory or a resource cannot exist | `blood-m01-ownership`, `blood-m12-lifecycle` |
+| `verify` | a bad **order of steps** cannot occur in the model, and the code follows the model | `blood-m16-verification` |
+
+The first two always run. **The third one runs only if you write it.** Load `blood-m16-verification` before you write code with states, two or more actors, retry, cancel or recovery, a codec, or a fast version of simple code. For other code, normal tests are enough.
 
 ## Three layers
 
@@ -37,7 +50,7 @@ Do not answer from one layer only. Find the layer where the question starts, the
 ```
 Layer 3: Domain constraints (WHY)      blood-domain-*
 Layer 2: Design choices (WHAT)         blood-m09 … blood-m15
-Layer 1: Language mechanics (HOW)      blood-m01 … blood-m08
+Layer 1: Language mechanics (HOW)      blood-m01 … blood-m08, blood-m16
 ```
 
 | The user has | Start at | Trace |
@@ -45,6 +58,7 @@ Layer 1: Language mechanics (HOW)      blood-m01 … blood-m08
 | A diagnostic code | Layer 1, table below | UP: which design caused it? |
 | "How do I design …" | Layer 2 | UP to the domain, then DOWN |
 | "Build a CLI / server / UI" | Layer 3 | DOWN |
+| "Is this correct?", "Can this deadlock?" | `blood-m16-verification` | UP: which rule must hold? |
 | "It is slow" | `blood-m10-performance` | measure first |
 | "Is this idiomatic?" | `blood-m15-anti-pattern` | DOWN to the rule |
 
@@ -67,6 +81,7 @@ The full list, with a fix for each code, is in `official/references/errors.md`.
 | `unhandled_failure`, `undeclared_failure`, `unreachable_catch_arm`, `invalid_error_type`, `invalid_pattern_guard` | `blood-m06-error-handling` |
 | `worker_violation`, `loop_move_capture` | `blood-m07-concurrency` |
 | `service_wiring`, `missing_provider`, `ambiguous_provider`, `provider_cycle`, `layer_service_mismatch`, `layer_captures_borrow`, `effect_kind_mismatch` | `blood-m08-effects` |
+| `requires_violation`, `ensures_violation`, a `verify` verdict that is not `.Proved` | `blood-m16-verification` |
 | `manifest_refused`, `dbg_in_external` | `blood-m11-ecosystem` |
 | `extern_signature`, `invalid_repr`, `missing_runtime` | `blood-ffi-checker` |
 | `syntax_error`, `old_syntax`, `untyped_literal`, `unbound_name` | `official/guide.md`, "Write this" |
@@ -85,6 +100,7 @@ Fix the first fault first. `callee_facts` lines are echoes of a fault in a calle
 | `blood-m06-error-handling` | `fails`, `?`, `??`, `catch`, traps |
 | `blood-m07-concurrency` | tasks, channels, `Mutex`, cancel |
 | `blood-m08-effects` | `needs`, `provide`, services, layers |
+| `blood-m16-verification` | prove an invariant or a protocol, check code against a model, properties |
 
 | Layer 2 | Use for |
 |---|---|
@@ -105,7 +121,7 @@ Fix the first fault first. `callee_facts` lines are echoes of a fault in a calle
 | Tools | Use for |
 |---|---|
 | `blood-coding-guidelines` | names, visibility, layout |
-| `blood-testing` | tests, fake layers, fuzz, properties |
+| `blood-testing` | tests, fake layers, seeds, fuzz |
 | `blood-ffi-checker` | C calls, exports, WebAssembly |
 | `blood-navigator` | find definitions and callers, refactor |
 | `blood-learner` | install, versions, upgrade, refresh these skills |
