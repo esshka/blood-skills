@@ -48,3 +48,7 @@ After a new Blood release, use the `blood-learner` skill, section "Refresh these
 - The layer model comes from `rust-skills`.
 
 This is not an official Blood project.
+
+## License
+
+MIT, see `LICENSE`. The files in `skills/blood-router/official/` and the code samples are MIT, Copyright (c) 2026 Anomaly.
