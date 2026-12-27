@@ -24,7 +24,7 @@ user-invocable: false
 | "you must finish this" | `linear struct` | at compile time |
 | a rule on one call | `requires`, `ensures` | at run time, it traps |
 
-`requires` and `ensures` are run-time contracts. They are not a proof. Do not use them for bad user input: a trap stops the program.
+`requires` and `ensures` are run-time contracts. They are not a proof. Do not use them for bad user input: a trap stops the program. For a rule about the order of steps, use a model → `blood-m16-verification`.
 
 ---
 
@@ -113,3 +113,4 @@ Make each state its own `linear` type. A transition takes the old state by `move
 - ↑ which states are real? → `blood-m09-domain`
 - ↓ a constructor that can fail → `blood-m06-error-handling`
 - ↓ `linear` in detail → `blood-m12-lifecycle`
+- → a rule that no type can hold → `blood-m16-verification`

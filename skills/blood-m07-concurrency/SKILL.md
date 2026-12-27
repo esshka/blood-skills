@@ -117,6 +117,8 @@ A service that a `par_map` or `par_for` callback reaches must be a `shareable se
 
 `provide { std.tasks.Tasks.Deterministic }` gives the same order each time. Use `blood test --engine vm` for virtual time. To try many orders, give the test a `(seed: u64)` parameter and run `blood test --engine vm --seeds 100`. → `blood-testing`
 
+Seeds find some bad orders. A model visits all of them, and finds deadlocks. For your own lock, queue or cancel protocol, write the model first → `blood-m16-verification`
+
 ## Trace
 
 - ↑ HTTP handler → `blood-domain-web` · ↑ slow → `blood-m10-performance`

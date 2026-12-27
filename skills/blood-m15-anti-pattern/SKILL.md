@@ -82,6 +82,8 @@ Run the tools first: `blood check`, `blood lint`, `blood test`. Do not report by
 - [ ] Each `.clone()` has a second owner.
 - [ ] New items say `pub` or `priv`.
 - [ ] Untrusted map keys use `std.SecureMap`.
+- [ ] Protocols, locks and state machines have a model, and a mutant that it catches. → `blood-m16-verification`
+- [ ] No `try_explore`, `verify.check` or `verify.simulate` result is dropped.
 - [ ] Tests use fake layers: no real clock, disk or network.
 - [ ] No cryptography or TLS package on a production path.
 

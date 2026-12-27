@@ -1,6 +1,6 @@
 ---
 name: blood-testing
-description: "Use to write, run or debug Blood tests: test blocks, blood test flags, fake layers (MemFs, Clock.Test, Stdio.Capture), seeds, std.Tape, fuzz, replay, verify package, flaky tests. Triggers: blood test, assert, *_tests.blood, --seeds, --fuzz, --replay, verify.property, model checking, mock in Blood."
+description: "Use to write, run or debug Blood tests: test blocks, blood test flags, fake layers (MemFs, Clock.Test, Stdio.Capture), seeds, std.Tape, fuzz, replay, flaky tests. For proofs, models and properties use blood-m16-verification. Triggers: blood test, assert, *_tests.blood, --seeds, --fuzz, --replay, mock in Blood."
 user-invocable: false
 ---
 
@@ -101,11 +101,7 @@ This test fails on purpose in Blood's own demo. The failure prints a token. Run 
 | the same test with seeds 0 to 7 | `test "x" (seed: u64) { .. }` |
 | more seeds (the test must take `(seed: u64)`) | `blood test --seeds 1000` |
 | search for a time | `blood test --fuzz 30s` |
-| a law for all inputs | `verify.property(seed: 1, trials: 200) { mut t => .. }` |
-| fast version equals simple version | `verify.compare` |
-| all states of a protocol | `verify.spec` with `explore` |
-
-`.Proved` is a proof. `.Sampled` and `.Bounded` are not. Say which one you got.
+| a law for all inputs, a fast twin, all states of a protocol | `verify` → `blood-m16-verification` |
 
 ---
 
@@ -127,4 +123,4 @@ This test fails on purpose in Blood's own demo. The failure prints a token. Run 
 
 ## Related
 
-`blood-m08-effects` · `blood-m07-concurrency` · `blood guide testing`
+`blood-m16-verification` · `blood-m08-effects` · `blood-m07-concurrency` · `blood guide testing`

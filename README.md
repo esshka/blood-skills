@@ -24,7 +24,7 @@ You need the Blood toolchain to compile code. See the [Blood README](https://git
 
 | Layer | Skills |
 |---|---|
-| 1: language mechanics | `blood-m01-ownership`, `blood-m02-resource`, `blood-m03-mutability`, `blood-m04-zero-cost`, `blood-m05-type-driven`, `blood-m06-error-handling`, `blood-m07-concurrency`, `blood-m08-effects` |
+| 1: language mechanics | `blood-m01-ownership`, `blood-m02-resource`, `blood-m03-mutability`, `blood-m04-zero-cost`, `blood-m05-type-driven`, `blood-m06-error-handling`, `blood-m07-concurrency`, `blood-m08-effects`, `blood-m16-verification` |
 | 2: design choices | `blood-m09-domain`, `blood-m10-performance`, `blood-m11-ecosystem`, `blood-m12-lifecycle`, `blood-m13-domain-error`, `blood-m14-mental-model`, `blood-m15-anti-pattern` |
 | 3: domains | `blood-domain-cli`, `blood-domain-web`, `blood-domain-ui` |
 | tools | `blood-coding-guidelines`, `blood-testing`, `blood-ffi-checker`, `blood-navigator`, `blood-learner` |
